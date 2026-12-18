@@ -136,8 +136,18 @@ namespace DepthMapLab
         private void changeBtn_Click(object sender, EventArgs e)
         {
             Form2 newForm = new Form2();
-            newForm.Show();
+
+            newForm.FormClosed += (s, args) =>
+            {
+                if (newForm.ReturningToMain)
+                    this.Show();   
+                else
+                    this.Close();
+            };
+
             this.Hide();
+            newForm.Show();
+
         }
 
         private void glControl1_MouseUp(object sender, MouseEventArgs e)
